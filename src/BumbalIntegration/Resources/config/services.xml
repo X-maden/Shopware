@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services
+        http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <!-- Domain Services -->
+        <service id="BumbalIntegration\Domain\Service\AvailabilityCalculator" />
+
+        <!-- Infrastructure -->
+        <service id="BumbalIntegration\Infrastructure\Bumbal\BumbalApiClient" />
+
+        <!-- Application Use Cases -->
+        <service id="BumbalIntegration\Application\UseCase\FetchAvailableDates\FetchAvailableDatesHandler">
+            <argument type="service" id="BumbalIntegration\Domain\Port\BumbalClientInterface" />
+            <argument type="service" id="BumbalIntegration\Domain\Service\AvailabilityCalculator" />
+        </service>
+
+        <service id="BumbalIntegration\Application\UseCase\BookVisit\BookVisitHandler">
+            <argument type="service" id="BumbalIntegration\Domain\Port\BumbalClientInterface" />
+        </service>
+
+        <service id="BumbalIntegration\Application\UseCase\CancelVisit\CancelVisitHandler">
+            <argument type="service" id="BumbalIntegration\Domain\Port\BumbalClientInterface" />
+        </service>
+    </services>
+</container>
+
